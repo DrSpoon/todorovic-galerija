@@ -373,16 +373,22 @@ function drawMirror() {
   const s = spot.visible; floor.visible = spot.visible = false;
   renderer.setRenderTarget(mirror); renderer.render(scene, mirrorCam); renderer.setRenderTarget(null); floor.visible = true; spot.visible = s;
 }
-let slow = 0, quick = 0, before = 0, still = 0, crisp = false;
+let slow = 0, count = 0, total = 0, trial = null, settled = false, before = 0, still = 0, crisp = false;
 const sharpen = on => { crisp = on; renderer.setPixelRatio(on ? maxRatio : ratio); draw(); };   // full detail whenever the picture stands still
 function frame(now) {
   requestAnimationFrame(frame); const gapMs = now - before, dt = Math.min(gapMs / 1000, .05); before = now;
   const moving = tick(dt);
   if (moving) { still = 0; if (crisp) sharpen(false); }
   else if (ratio < maxRatio && !crisp && ++still > 12) sharpen(true);
-  if (moving && gapMs < 200) {   // if the machine struggles, draw fewer pixels rather than fewer frames
-    if (gapMs > 21) slow++; else quick++;
-    if (slow + quick > 45) { if (slow > 22 && ratio > .8) { ratio = Math.max(.8, ratio * .8); resize(); } slow = quick = 0; }
+  if (moving && gapMs < 200 && !settled) {   // if the machine struggles, draw fewer pixels rather than fewer frames
+    total += gapMs; if (gapMs > 21) slow++;
+    if (++count === 40) {
+      const mean = total / count;
+      if (trial && mean > trial.mean * .85) { ratio = trial.ratio; settled = true; resize(); }   // no gain: the screen itself is slower, keep full detail
+      else if (slow > 22 && ratio > .8) { trial = { mean, ratio }; ratio = Math.max(.8, ratio * .75); resize(); }
+      else trial = null;
+      slow = count = total = 0;
+    }
   }
 }
 function tick(dt) {
