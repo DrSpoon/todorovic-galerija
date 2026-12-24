@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aleksandar Todorović, painter</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Walk through a gallery of paintings by Aleksandar Todorović, Arilje. Click a painting to see it up close and read its story.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23a8835a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%2333504b' d='M2 2h12v12H2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/piazzolla-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="view" tabindex="0" aria-label="The gallery. Drag to look around, click the floor to walk, click a painting to read its story."></canvas>
+
+<header>
+  <button id="home" type="button">Aleksandar Todorović</button>
+  <button id="openlist" type="button" aria-expanded="false" aria-controls="list">All paintings</button>
+</header>
+
+<p id="hint">Drag to look around. Click a painting to read its story.</p>
+<div id="tag" aria-hidden="true"></div>
+<nav id="plan" aria-label="Floor plan"></nav>
+
+<article id="story" aria-live="polite" hidden>
+  <div class="text">
+    <h1 tabindex="-1"></h1>
+    <p class="facts"></p>
+    <div class="body"></div>
+    <p class="standin"></p>
+  </div>
+  <div class="moves">
+    <button id="back" type="button">Step back</button>
+    <button id="closer" type="button">Look closer</button>
+    <span><button id="prev" type="button" aria-label="Previous painting"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></span>
+  </div>
+</article>
+<button id="unzoom" type="button" hidden>Read the story</button>
+
+<section id="list" aria-label="All paintings" hidden>
+  <button id="closelist" type="button">Close</button>
+  <ul></ul>
+  <p>The texts beside the paintings are drafts until Aleksandar tells his own stories.</p>
+</section>
+
+<div id="curtain"><p>Aleksandar<br>Todorović</p><i></i></div>
+<noscript>This gallery needs JavaScript to open.</noscript>
+<script type="module" src="gallery.js"></script>
+</body>
+</html>
