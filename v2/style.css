@@ -35,6 +35,10 @@ header button{pointer-events:auto;font-weight:500}
 #plan .hit:hover+.w,#plan .w.on{stroke:#c0502a;stroke-width:.5}
 #plan .me{fill:#c0502a}#plan .cone{fill:#c0502a;fill-opacity:.22}
 
+#towall{position:fixed;right:var(--edge);bottom:calc(var(--edge) + var(--b));padding:9px 16px 10px;background:var(--dark);color:var(--light);font-size:15px;font-weight:500;text-decoration:none;transition:opacity .4s,background-color .2s}
+#towall:hover{background:#3a4844}
+body.reading #towall{opacity:0;visibility:hidden}
+
 /* the story is lettered straight onto the wall beside the painting */
 #story{position:fixed;left:62%;right:var(--edge);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;max-width:430px;opacity:0;transition:opacity .35s;pointer-events:none}
 #story.on{opacity:1;transition:opacity .7s;pointer-events:auto}
@@ -75,7 +79,7 @@ body.reading #plan{opacity:0;pointer-events:none}
   #story .facts{margin:.5em 0 1em}
   .moves{margin-top:6px}
   #plan{width:72px}
-  #hint{left:auto;right:var(--edge);translate:none;white-space:normal;max-width:220px}
+  #hint{left:auto;right:var(--edge);bottom:calc(var(--edge) + var(--b) + 58px);translate:none;white-space:normal;max-width:220px}
 }
 @media (max-height:520px) and (min-aspect-ratio:1/1){
   #story{padding:44px 0 8px;justify-content:space-between}#story .text{overflow-y:auto}.moves{margin-top:4px;gap:16px}

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js';
-import { painter, works } from './works.js';
+import { painter, works } from './works.js?3';
 
 const $ = s => document.querySelector(s);
 const canvas = $('#view'), story = $('#story'), tag = $('#tag'), hint = $('#hint'), list = $('#list'), plan = $('#plan');

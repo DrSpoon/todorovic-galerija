@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wall of paintings, Aleksandar Todorović</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="All the paintings of Aleksandar Todorović, Arilje, side by side on one wall.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23a8835a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%2333504b' d='M2 2h12v12H2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="wall.css">
+</head>
+<body>
+<h1>Wall of paintings by Aleksandar Todorović</h1>
+<main id="wall" tabindex="-1"></main>
+<a id="togallery" href="./">Walk the gallery</a>
+
+<dialog id="full" aria-labelledby="name">
+  <img alt="">
+  <footer>
+    <p><b id="name"></b> <span id="facts"></span></p>
+    <div>
+      <button id="prev" type="button" aria-label="Previous painting"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button id="next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      <button id="close" type="button">Close</button>
+    </div>
+  </footer>
+</dialog>
+<noscript>This wall needs JavaScript to open.</noscript>
+<script type="module" src="wall.js"></script>
+</body>
+</html>
