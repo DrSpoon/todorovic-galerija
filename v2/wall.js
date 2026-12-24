@@ -9,6 +9,7 @@ const items = works.map((w, i) => {
   const b = document.createElement('button'), img = new Image();
   b.type = 'button'; b.setAttribute('aria-label', w.title);
   img.alt = ''; img.decoding = 'async'; img.draggable = false; if (i > 9) img.loading = 'lazy';
+  b.style.backgroundImage = `url(img/${w.id}-s.webp)`;   // a light preview until the picture is in
   img.src = `img/${w.id}.webp`; b.append(img); strip.append(b);
   b.addEventListener('click', () => { if (dragged) return; show(i); });
   return b;
