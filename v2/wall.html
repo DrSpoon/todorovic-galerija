@@ -7,15 +7,15 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="All the paintings of Aleksandar Todorović, Arilje, side by side on one wall.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23a8835a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%2333504b' d='M2 2h12v12H2z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="wall.css?2">
+<link rel="stylesheet" href="wall.css?3">
 </head>
 <body>
 <h1>Wall of paintings by Aleksandar Todorović</h1>
 <main id="wall" tabindex="-1"></main>
 <a id="togallery" href="./">Walk the gallery</a>
 
-<dialog id="full" aria-labelledby="name">
-  <img alt="">
+<dialog tabindex="-1" id="full" aria-labelledby="name">
+  <div class="frame"><span><img alt=""></span></div>
   <footer>
     <p><b id="name"></b> <span id="facts"></span></p>
     <div>
@@ -26,6 +26,6 @@
   </footer>
 </dialog>
 <noscript>This wall needs JavaScript to open.</noscript>
-<script type="module" src="wall.js?2"></script>
+<script type="module" src="wall.js?3"></script>
 </body>
 </html>
